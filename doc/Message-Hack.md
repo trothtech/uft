@@ -7,14 +7,14 @@ apart from the need for sending an actual file. Here is how.
 
 ## Start as a File Job
 
-While the `MSG` command (sans `META`) can be sent at any time,
-the user sending the message, and the authentication of that user,
-requires a `FILE` command come first:
+While the `MSG` command can be sent at any time in a transaction.
+For proper authentication and identification of the sending user,
+a `MSG` command should come after a `FILE` command.
 
     FILE size from auth
 
 What is meaningful here is *from* and *auth*.
-The *size* can be zero (0) because in the message sending hack
+The *size* can be zero (0) because in the sending of a message
 there is no file data to convey.
 
     from        is the user sending the message
@@ -51,6 +51,9 @@ implied file transaction. It should send an `ABORT` command
 and then `QUIT` and close the connection.
 
     ABORT
+
+The reason this procedure is called a hack is that the
+*file* transaction gets canceled and is not actually carried out.
 
 If the receiving UFT server cannot identify the sending user
 it may reject the message.

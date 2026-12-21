@@ -11,7 +11,45 @@ a name with less baggage. There is also the title "Sender-Initiated
 File Transfer" or SIFT, which usually refers to an offline or batch
 variant of UFT protocol.
 
-This repository has both POSIX and VM/CMS components.
+## The Protocol and the Project
+
+This repository holds markdown documents which attempt to describe
+UFT protocol. It also has runnable code, two unique implementations.
+The repository has both POSIX and VM/CMS components.
+
+## UFT and NJE
+
+UFT was created to do over direct TCP/IP what was traditionally done
+using IBM NJE protocol. But UFT is a from-scratch development without
+any of the overhead in NJE. In particular, the client and server are
+independent programs. You can run a UFT client program without needing
+the UFT server locally. And you can, of course, run a UFT server
+without having to install the client, if that suits your needs.
+
+* UFT implementations are native to the platform. <br/>
+(C for Unix, Linux, Windows, Mac; Rexx and Pipelines for VM/CMS)
+Plus, IBM integrated UFT with RSCS and VM TCP/IP.
+
+* There is no store-and-forward. <br/>
+(Thus there is no need for layered additional topology.)
+More secure than (e.g.) NJE because of end-to-end encryption.
+
+This is not to say that one cannot forward stored UFT traffic.
+The point is that UFT does not *require* capturing a file in flight
+before it can be conveyed to its destination.
+
+* UFT works behind NAT. <br/>
+UFT clients can connect to any "outside" UFT server.
+
+* UFT is automatable. <br/>
+Commands allow for easy scripting, e.g., via `cron` or similar.
+
+* There is no master node. <br/>
+Every UFT instance is fully independent.
+
+* UFT protocol can be proxied or tunneled. <br/>
+That is, it can be carried over other channels
+when TCP/IP connectivity is inhibited or firewalled.
 
 ## UFT for POSIX Systems
 
