@@ -1,7 +1,7 @@
 #!/bin/sh
-# Copyright 1995-2025 Richard M. Troth, all rights reserved. <plaintext>
+# Copyright 1995-2026 Richard M. Troth, all rights reserved. <plaintext>
 #
-#         Name: rls (shell script)
+#         Name: rls (shell script), rls.sh, qrdr
 #               'ls' files in the user's UFT "receive pool"
 #       Author: Rick Troth, Houston, Texas, USA
 #         Date: 1995-Jan-14, Apr-29

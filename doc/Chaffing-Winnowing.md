@@ -54,4 +54,10 @@ going back decades. No change is required. It *does* make sense to carry
 the transaction via encrypted channel, whether SSL/TLS or using a proxy
 program for a tunneled connection.
 
+## References
+
+https://en.wikipedia.org/wiki/Chaffing_and_winnowing
+
+https://www.merriam-webster.com/dictionary/chaff
+
 

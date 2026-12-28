@@ -1,7 +1,7 @@
 #!/bin/sh
-# Copyright 2025 Richard M. Troth, all rights reserved. <plaintext>
+# Copyright 2025, 2026 Richard M. Troth, all rights reserved. <plaintext>
 #
-#         Name: rstat (shell script)
+#         Name: rstat (shell script), rstat.sh
 #               'stat' files in the user's UFT "receive pool"
 #       Author: Rick Troth, Cedarville, Ohio, USA
 #         Date: 2025-08-06

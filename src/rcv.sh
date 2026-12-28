@@ -1,7 +1,7 @@
 #!/bin/sh
 # Copyright 1995-2026 Richard M. Troth, all rights reserved. <plaintext>
 #
-#         Name: rcv (shell script)
+#         Name: rcv (shell script), rcv.sh, receive
 #               "receive" a file sent via UFT
 #         Date: 2024-04-19 (Fri) Gallatin, and prior
 #               2026-02-16 (Mon) Cedarville, added type options

@@ -1,7 +1,7 @@
 #!/bin/sh
-# Copyright 2025 Richard M. Troth, all rights reserved. <plaintext>
+# Copyright 2025, 2026 Richard M. Troth, all rights reserved. <plaintext>
 #
-#         Name: rrm (shell script)
+#         Name: rrm (shell script), rrm.sh, purge
 #               remove (purge) a file sent via UFT
 #         Date: 2024-10-29 (Wed)
 #       Author: Rick Troth, Cedarville, Ohio, USA
