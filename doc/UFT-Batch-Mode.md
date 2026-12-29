@@ -19,7 +19,7 @@ followed by the payload.
 * FILE size from auth
 * USER recipient
 * TYPE type
-* META metadata
+* META metadata, multiple lines
 * DATA
 * payload (the body of the file)
 
@@ -62,6 +62,30 @@ Since a batch file is a static entity,
 there is no concept of response codes in the context of the batch file.
 Programs which convey a UFT batch file to/from online operation
 will recognize and respond appropriately to UFT response codes.
+
+## Example Batch File
+
+An example UFT batch file might look like ...
+
+    FILE 15 sender@127.0.0.1 -
+    USER targuser
+    TYPE A
+    NAME sample.txt
+    META DATE 2026-09-23 23:14:52 EST
+    META XDATE 1790205292
+    DATA
+    this R a test\\r\\n
+
+That last line is the actual file. <br/>
+`sender` is the sending user. `targuser` is the recipient.
+In this case the sending host is the IPv4 local address (127.0.0.1).
+"15" is the estimated size of the payload (an exact match in this example).
+The dash is a place holder for the authentication token, which would be
+conditionally supplied by the tool which processes this file.
+
+Everything following `DATA` to the end of the batch file
+is taken as-is, byte-for-byte, as the canonized payload,
+here type A for Internet plain text.
 
 ## Batch Tools
 
