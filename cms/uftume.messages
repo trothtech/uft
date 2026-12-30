@@ -172,22 +172,24 @@
 * VM/CMS server sends 323 after "DATA"
 *
 * 4XX range are client errors:
-0400    E 400 NAK client error.
-0401    E 401 Syntax error in parameters or arguments.
-0402    E 402 &1; command &1 not implemented.
-0403    E 403 Bad sequence of commands.
-0404    E 404 Document not found
-0407    E 407 Proxy Authentication Required
+0400    E 400 NAK client error
+0401    E 401 syntax error in parameters or arguments
+0402    E 402 &1; command &1 not implemented
+0403    E 403 bad sequence of commands
+0404    E 404 document not found
+0407    E 407 proxy authentication required
 *411    E 411 protocol sequence error
-0416    E 416 Missing operand(s)
+0416    E 416 missing operand(s)
 *421    E 421 (see 521)
-0426    E 426 Connection closed; transfer aborted.
+0426    E 426 connection closed; transfer aborted
 *432    E 432 no such local user &1
 0433    E 433 invalid option &1
 0449    E 449 protocol sequence error
-*450    E 450 Requested file action pending further information.
-0470    E 470 Invalid parameter &1
-0475    E 475 No (recipient) names specified
+*450    E 450 requested file action pending further information
+0470    E 470 invalid parameter &1
+0475    E 475 no recipient names specified
+0488    E 488 unsupported UFT type &1
+0489    E 489 undefined UFT type &1
 *
 * 5XX range are server errors:
 0500    E 500 NAK server error.
@@ -345,4 +347,8 @@
 *   HCP6706E invalid {group name|account ID} - {groupname|accountid}
 *   HCP6734E support for file-based LOGMSG is not enabled.
 *   HCP6771E LOGMSG support based on {Account ID|ACI group|Userid} not enabled.
+*
+*636    E unsupported type of NETDATA file
+*127    E unsupported device &1 for file
+*481    E the action &1 in the control file is unknown
 *

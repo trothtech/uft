@@ -35,11 +35,14 @@ argo = arg0 || ':'                /* this is a tag for console output */
 /* fetch environment variables from TCPSHELL */
 Address "COMMAND" 'GLOBALV SELECT' arg0 'GET HOSTID VRM VERBOSE' ,
     'REMOTE_HOST REMOTE_ADDR REMOTE_USER REMOTE_IDENT' ,
-        'UFT LOCALHOST SERVER_PIPE_ATTACH'
+        'UFT LOCALHOST SERVER_PIPE_ATTACH ANONYMOUS'
 If vrm ^= vrm0 Then ,
     Address "COMMAND" 'XMITMSG 1200 VRM0 VRM (APPLID UFT CALLER SRV'
 If remote_host = "" Then remote_host = remote_addr
 If remote_user = "" Then remote_user = remote_ident
+anon = 0 ; Upper anonymous
+If Datatype(anonymous,"N") Then If anonymous ^= 0 Then anon = 1
+If Left(anonymous,1) = "Y" Then anon = 1
 
 If localhost = "" Then localhost = hostid
 If localhost = "" Then localhost = "-"
@@ -110,12 +113,15 @@ If verbose Then ,
 
 blksize = 32256
 /* send a hello/herald to our client */
-If uft > 1 Then ,
-'CALLPIPE COMMAND XMITMSG 222 LOCALHOST UFT VRM BLKSIZE' ,
-    '(APPLID UFT CALLER SRV NOHEADER | *.OUTPUT:'
-Else ,
-'CALLPIPE COMMAND XMITMSG 112 LOCALHOST UFT VRM BLKSIZE' ,
-    '(APPLID UFT CALLER SRV NOHEADER | *.OUTPUT:'
+If uft > 1 Then Do
+    If anon Then ,
+        'CALLPIPE COMMAND XMITMSG 224 LOCALHOST UFT VRM BLKSIZE' ,
+            '(APPLID UFT CALLER SRV NOHEADER | *.OUTPUT:'
+    Else 'CALLPIPE COMMAND XMITMSG 222 LOCALHOST UFT VRM BLKSIZE' ,
+            '(APPLID UFT CALLER SRV NOHEADER | *.OUTPUT:'
+End ; Else ,
+    'CALLPIPE COMMAND XMITMSG 112 LOCALHOST UFT VRM BLKSIZE' ,
+        '(APPLID UFT CALLER SRV NOHEADER | *.OUTPUT:'
 
 /* set a number of defaults */
 user = "SYSTEM"

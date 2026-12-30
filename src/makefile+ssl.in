@@ -8,8 +8,9 @@
 #
 
 APPLID          =       uft
-VERSION         =       2.1.5
-DELIVERABLES    =       sf rls rcv rstat rrm uftcndd tell cpq \
+VERSION         =       2.1.6
+DELIVERABLES    =       sf tell cpq uftcndd \
+                        rls qrdr rcv receive rstat rrm purge peek \
                         uftd uftxdspl uftctcp2
 SOURCEURL       =       https://raw.githubusercontent.com/trothtech/uft/refs/heads/main
 #                       https://raw.githubusercontent.com/trothtech/uft/master
@@ -188,16 +189,14 @@ uftctcp2.o:     uftctcp2.c uft.h makefile
 
 clean:
 		rm -f core a.out *.o *.a *.lst CEEDUMP.* \
-			uftd sf maketext cpq cpqu uftcmime \
-			tell msgpipe msgcat msgd imsg uftcndd \
-			uftxdspl uftctcp2 ufta
+			$(DELIVERABLES) ufta \
+			maketext cpqu uftcmime msgpipe msgcat msgd imsg
 		sh -c ' cd xmitmsgx ; exec $(MAKE) clean '
 
 distclean:
 		rm -f core a.out *.o *.a *.lst CEEDUMP.* \
-			uftd sf maketext cpq cpqu uftcmime \
-			tell msgpipe msgcat msgd imsg uftcndd \
-			uftxdspl uftctcp2 ufta \
+			$(DELIVERABLES) ufta \
+			maketext cpqu uftcmime msgpipe msgcat msgd imsg \
 			*:* *';'* makefile Makefile makefile.old \
 			uft.spec uft.dctl configure.sh configure.h \
 			*.rpm *.deb *.log .rpmseq
@@ -347,6 +346,37 @@ corral:		$(DELIVERABLES)
 		cp -p sf tell uftcndd uftd ${OUTBIN}
 		rm -f sf tell uftcndd uftd
 
+##### shell scripts #####
+
+rls:            rls.sh
+		cp -p $< $@ ; chmod a+rx $@
+
+qrdr:           rls.sh
+		cp -p $< $@ ; chmod a+rx $@
+
+rcv:            rcv.sh
+		cp -p $< $@ ; chmod a+rx $@
+
+receive:        rcv.sh
+		cp -p $< $@ ; chmod a+rx $@
+
+rstat:          rstat.sh
+		cp -p $< $@ ; chmod a+rx $@
+
+rrm:            rrm.sh
+		cp -p $< $@ ; chmod a+rx $@
+
+purge:          rrm.sh
+		cp -p $< $@ ; chmod a+rx $@
+
+#rpeek:         rpeek.sh
+#		cp -p $< $@ ; chmod a+rx $@
+
+peek:           rpeek.sh
+		cp -p $< $@ ; chmod a+rx $@
+
+##### installation #####
+
 install:	$(DELIVERABLES)
 		@test ! -z "$(PREFIX)"
 		@test ! -z "$(LOCALE)"
@@ -354,7 +384,8 @@ install:	$(DELIVERABLES)
 			$(PREFIX)/share/locale/$(LOCALE) \
 			$(PREFIX)/share/locale/C \
 			$(PREFIX)/share/man/man1
-		cp -p sf rls rcv rstat rrm uftcndd tell cpq $(PREFIX)/bin/.
+		cp -p sf tell cpq uftcndd $(PREFIX)/bin/.
+		cp -p rls qrdr rcv receive rstat rrm purge peek $(PREFIX)/bin/.
 		cp -p uftd uftxdspl uftctcp2 $(PREFIX)/libexec/.
 #		cp -p uft.inet $(PREFIX)/etc/xinetd.d/uft
 		cp -p uft.msgs $(PREFIX)/share/locale/$(LOCALE)/.

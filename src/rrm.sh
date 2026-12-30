@@ -3,8 +3,8 @@
 #
 #         Name: rrm (shell script), rrm.sh, purge
 #               remove (purge) a file sent via UFT
-#         Date: 2024-10-29 (Wed)
 #       Author: Rick Troth, Cedarville, Ohio, USA
+#         Date: 2024-10-29 (Wed)
 #
 #         Note: this is a *really* simplistic script
 #               The layout of the UFT spooling directories along with
@@ -66,6 +66,11 @@ S=`echo "0000$S" | awk '{print substr($0,length($0)-3,4)}'`
 #
 # got this far? then discard the spool file (all components)
 yes | rm $D/$S.*
+
+#
+# enable handling multiple spool files per command
+shift
+if [ ! -z "$*" ] ; then exec $0 $* ; fi
 
 exit
 

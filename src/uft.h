@@ -38,10 +38,10 @@
 /* the version number and copyright */
 #define         UFT_PROTOCOL    "UFT/2"
 #ifndef         UFT_VERSION
- #define        UFT_VERSION     "POSIXUFT/2.1.5"
+ #define        UFT_VERSION     "POSIXUFT/2.1.6"
 #endif
 #define         UFT_COPYRIGHT   "© Copyright 1995-2026 Richard M. Troth"
-#define         UFT_VRM         "2.1.5"
+#define         UFT_VRM         "2.1.6"
 #define    UFT_VERINT    (((2) << 24) + ((1) << 16) + ((5) << 8) + (0))
 
 #ifndef         UFT_TAG

@@ -1,14 +1,34 @@
+*
       UFTC     FILELIST *  -- this file
       SF       EXEC     *  -- UFTC
-      UFTCTCP  REXX     *  -- UFTC
+      SF       HELPCMS  *
+*     UFTCTCP  REXX     *  -- UFTC, replaced by UFTCTCP2
       UFTCTCP2 REXX     *  -- UFTC
+      UFTCTCP2 HELPPIPE *
       UFTCFILE REXX     *  -- UFTC
+      UFTCFILE HELPPIPE *
       UFTCMAIL REXX     *  -- UFTC
+      UFTCMAIL HELPPIPE *
+      SENDMAIL REXX     *  -- UFTC, called by UFTCMAIL
+      HOSTNAME EXEC     *  -- UFTC, called by SENDMAIL
       UFTCUSER REXX     *  -- UFTC
+      UFTCUSER HELPPIPE *
       UFTULIST REXX     *  -- UFTC
+      UFTULIST HELPPIPE *
       UFTCHOST REXX     *  -- UFTC
+      UFTCHOST HELPPIPE *
       UFTCMAIN REXX     *  -- UFTC
+      UFTCMAIN HELPPIPE *
       64ENCODE REXX     *  -- UFTC
       64DECODE REXX     *  -- UFTC
       MAKETEXT REXX     *  -- UFTC
+      MAKETEXT HELPPIPE *
       UFTCRSCS REXX     *  -- UFTC
+      UFTCRSCS HELPPIPE *
+*
+      UFTXINMR REXX     *  --
+      UFTXINMR HELPPIPE *
+      UFTUME   MESSAGES *  --
+      UFTUME   TEXT     *  --
+*
+*

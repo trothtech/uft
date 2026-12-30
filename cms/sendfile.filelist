@@ -36,17 +36,17 @@
       UFTCUSER HELPPIPE *  --
       UFTCHOST REXX     *  -- client, IBM also
       UFTCHOST HELPPIPE *  --
-      UFTXINMR REXX     *  -- client, IBM also
+      UFTXINMR REXX     *  -- client, IBM also, see S disk
       UFTXINMR HELPPIPE *  --
 *     UFTCTCP  REXX     *  -- client, IBM also, deprecated in UFT project
-      UFTCTCP2 REXX     *  -- client, replaces UFTCTCP REXX, fw
+      UFTCTCP2 REXX     *  -- client, replaces UFTCTCP REXX
       UFTCTCP2 HELPPIPE *  --
-      UFTCRSCS REXX     *  -- client, for sending via RSCS, fw
+      UFTCRSCS REXX     *  -- client, for sending via RSCS
       UFTCRSCS HELPPIPE *  --
-      UFTCMAIL REXX     *  -- client, IBM also, for sending via email, fw
+      UFTCMAIL REXX     *  -- client, IBM also, for sending via email
       UFTCMAIL HELPPIPE *  --
-      MAKETEXT REXX     *  -- client and server
-      MAKETEXT HELPPIPE *  -- client and server
+      MAKETEXT REXX     *  -- both client and server
+      MAKETEXT HELPPIPE *  -- both client and server
       UFTULIST REXX     *  -- client (formerly USERLIST REXX)
       UFTULIST HELPPIPE *  --
 *
@@ -54,9 +54,9 @@
       64DECODE REXX     *  -- http://vm.marist.edu/~pipeline/64decode.rexx
 *
       UFTUME   MESSAGES *  -- message repository source
-      UFTUME   TEXT     *  -- message repository for client and server
+      UFTUME   TEXT     *  -- message repository for both client and server
 *
-      UFTCMAIN REXX     *  -- process a SIFT job, fw                   y
+      UFTCMAIN REXX     *  -- process a "UFT batch job"
       UFTCMAIN HELPPIPE *  --
 * NOTE: there is redundancy between UFTCMAIN and UFTCHOST+UFTCUSER
       UFTXDSPL REXX     *  -- despool a file into a SIFT job           y
@@ -89,7 +89,7 @@
       FORWARD  EXEC     *  --
       FORWARD  HELPCMS  *  --
       SENDMAIL REXX     *  -- client, include this
-      HOSTNAME EXEC     *  --
+      HOSTNAME EXEC     *  -- client, called by SENDMAIL
       RLS      EXEC     *  -- 'rls' (from the POSIX version) work-alike
       RLS      REXX     *  --
       RSTAT    EXEC     *  -- 'rstat' (from the POSIX version) work-alike

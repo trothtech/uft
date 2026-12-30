@@ -87,12 +87,16 @@ rsync -a -u -x -H -O -S -v %SPEC_STAGING%/. $HOME/rpmbuild/BUILD/%SPEC_APPLID%-%
 #%doc docs/*
 %SPEC_PREFIX%/bin/sf
 %SPEC_PREFIX%/bin/rls
+%SPEC_PREFIX%/bin/qrdr
 %SPEC_PREFIX%/bin/rcv
+%SPEC_PREFIX%/bin/receive
 %SPEC_PREFIX%/bin/rstat
 %SPEC_PREFIX%/bin/rrm
-%SPEC_PREFIX%/bin/uftcndd
+%SPEC_PREFIX%/bin/purge
+%SPEC_PREFIX%/bin/peek
 %SPEC_PREFIX%/bin/tell 
 %SPEC_PREFIX%/bin/cpq
+%SPEC_PREFIX%/bin/uftcndd
 %SPEC_PREFIX%/libexec/uftd
 %SPEC_PREFIX%/libexec/uftxdspl
 %SPEC_PREFIX%/libexec/uftctcp2
